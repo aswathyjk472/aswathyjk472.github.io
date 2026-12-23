@@ -2,12 +2,12 @@
 
 [![Live Demo](https://img.shields.io/badge/Live-Website-blue?style=for-the-badge)](https://aswathyjk472.github.io/)
 
-A sleek, ultra-minimalist developer portfolio built with a custom **Bento-box Grid architecture**. Designed with a pure monochrome dark mode aesthetic, it leverages highly responsive CSS Grid layouts and dynamic CSS keyframe animations to create a deeply professional impression.
+A responsive portfolio highlighting AI research, teaching, projects, and publications, built with a custom **Bento-box Grid architecture** and a dark violet theme.
 
 ### 🌟 Key Features
 - **Bento Grid Architecture:** Clean, modular, widget-style content structuring that breaks away from traditional linear scrolling, distributing skills and projects onto independent tiles.
-- **Monochrome Dark Theme:** A sophisticated, pitch-black and steel-grey aesthetic specifically tailored for a high-end AI/ML engineering profile.
-- **Micro-Interactions:** Features incredibly subtle hover states, seamless Single Page Application (SPA) tab switching, and cascading entrance animations.
+- **Dark Theme:** A dark violet palette with animated background particles and section accents.
+- **Responsive Navigation:** Section links, a mobile menu, and expandable project and experience details.
 - **Zero-Dependency Core:** Entirely constructed with pure Semantic HTML, Vanilla CSS, and raw Javascript — yielding instantaneous page load speeds with absolutely no heavy framework bundles.
 
 ### 🛠️ Technology Stack

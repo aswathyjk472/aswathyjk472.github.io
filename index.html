@@ -4,78 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aswathy Jayakrishnan | AI Engineer</title>
+  <title>Aswathy Jayakrishnan | Assistant Professor &amp; AI Researcher</title>
+  <meta name="description" content="Aswathy Jayakrishnan is an assistant professor and AI researcher working in computer vision, medical AI, and natural language processing.">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    /* AI widget & nav icon */
-    .nav-ai-btn { background: transparent; border: none; color: var(--text-main); font-size: 16px; cursor: pointer; padding: 6px 10px; display: inline-flex; align-items:center; gap:6px; }
-    .nav-ai-btn i { font-size: 18px; color: var(--accent-1); }
-    .nav-actions { margin-left: auto; display:flex; gap:10px; align-items:center; }
-
-    /* Dark-mode friendly widget appearance */
-    .ai-widget {
-      position: fixed;
-      right: 24px;
-      top: 18%;
-      width: 340px;
-      max-width: calc(100% - 48px);
-      height: 420px;
-      background: linear-gradient(180deg, rgba(8,7,13,0.95), rgba(12,10,18,0.98));
-      color: #e6e6ee;
-      border: 1px solid rgba(255,255,255,0.03);
-      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
-      border-radius: 12px;
-      overflow: hidden;
-      z-index: 9999;
-      transform: translateX(12px);
-      opacity:0;
-      transition: all 220ms ease;
-      pointer-events: none;
-      display:flex;
-      flex-direction:column;
-      backdrop-filter: blur(6px);
-    }
-    .ai-widget.open { transform: translateX(0); opacity:1; pointer-events:auto; }
-
-    .ai-widget-header {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:10px 12px;
-      border-bottom:1px solid rgba(255,255,255,0.03);
-      background: linear-gradient(90deg, rgba(168,85,247,0.03), rgba(58,140,255,0.02));
-      color: #e6e6ee;
-    }
-    .ai-widget-title { font-weight:600; font-size:14px; color: #f3f3f7; display:flex; gap:8px; align-items:center;}
-    .ai-widget-title i { color: var(--accent-1); }
-    .ai-widget-close { background:transparent; border:none; font-size:14px; cursor:pointer; color:rgba(230,230,238,0.8); }
-
-    .ai-widget-body { padding:12px; overflow:auto; flex:1; background:transparent; }
-    .ai-widget-footer { padding:8px; border-top:1px solid rgba(255,255,255,0.02); display:flex; gap:8px; align-items:center; }
-
-    .ai-widget .assistant-chat-window { max-height: calc(100% - 44px); overflow:auto; padding-right:6px; }
-
-    /* Chat message layout and bubbles */
-    .assistant-message { display:flex; gap:10px; margin-bottom:12px; align-items:flex-start; }
-    .assistant-avatar { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,0.02); color: var(--accent-1); flex:0 0 34px; }
-    .assistant-message .assistant-bubble { padding:10px 14px; border-radius:12px; max-width:100%; line-height:1.45; color: #dcdce8; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.02); }
-
-    /* User bubble (right aligned) */
-    .assistant-message-user { justify-content:flex-end; }
-    .assistant-message-user .assistant-bubble { background: linear-gradient(90deg, #6b46c1, #3a8cff); color: #fff; border: none; border-radius: 18px; }
-
-    /* Bot bubble */
-    .assistant-message-bot .assistant-bubble { background: rgba(255,255,255,0.02); color: #e6e6ee; }
-
-    /* Input styling */
-    .ai-widget-footer input[type="text"] { flex:1; border-radius:20px; padding:8px 12px; border:1px solid rgba(255,255,255,0.04); background: rgba(255,255,255,0.02); color:#eee; outline:none; }
-    .ai-widget-footer input::placeholder { color: rgba(230,230,238,0.5); }
-    .ai-widget-footer .btn-secondary { padding:8px 12px; border-radius:20px; }
-
-    @media (max-width:600px){ .ai-widget{ right:12px; left:12px; top:auto; bottom:16px; width:auto; height:360px;} }
-
-  </style>
 </head>
 
 <body>
@@ -87,18 +19,19 @@
     <div class="nav-links">
       <a href="#home" class="active">Home</a>
       <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#projects">Projects</a>
-      <a href="#publications">Publications</a>
       <a href="#achievements">Achievements</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact" class="nav-mobile-contact">Contact</a>
     </div>
     <div class="nav-actions">
-      <button id="ai-toggle-btn" class="nav-ai-btn" aria-label="Open AI Assistant" title="Open AI Assistant"><i class="fas fa-robot"></i></button>
       <a href="#contact" class="nav-contact-btn contact-trigger">Let's connect</a>
     </div>
-    <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+    <button class="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
@@ -112,27 +45,28 @@
       <!-- ====== HOME PAGE (HERO) ====== -->
       <section class="page-section active hero-section" id="home">
         <div class="hero-content-wrap">
-          <p class="hero-eyebrow">Hi, I'm <span class="highlight-name">Aswathy Jayakrishnan</span></p>
-          <h1 class="hero-main-title">Welcome to <span class="grad-word">My Portfolio</span></h1>
-          <p class="hero-role">AI &amp; ML Engineer &bull; Computer Vision &amp; NLP Specialist</p>
+          <p class="hero-eyebrow">Teaching &bull; Research &bull; Innovation</p>
+          <h1 class="hero-main-title">Aswathy <span class="grad-word">Jayakrishnan</span></h1>
+          <p class="hero-role">Assistant Professor &bull; AI &amp; ML Researcher</p>
           <p class="hero-desc">
-            Specializing in Computer Vision and NLP, focused on transforming deep learning research into
-            high-performance, real-world applications.
+            Exploring computer vision, medical AI, and natural language processing to bring research
+            and real-world applications together.
           </p>
 
           <div class="hero-find-me">
             <span class="find-me-label">Find Me on</span>
             <div class="find-me-socials">
-              <a href="https://github.com/aswathyjk472" target="_blank" title="GitHub"><i
+              <a href="https://github.com/aswathyjk472" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i
                   class="fab fa-github"></i></a>
-              <a href="https://www.linkedin.com/in/aswathyjk472" target="_blank" title="LinkedIn"><i
+              <a href="https://www.linkedin.com/in/aswathyjk472" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i
                   class="fab fa-linkedin-in"></i></a>
               <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aswathyjayakrishnan2@gmail.com" target="_blank"
-                title="Email"><i class="fas fa-envelope"></i></a>
+                rel="noopener noreferrer" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
             </div>
           </div>
 
           <div class="hero-actions">
+            <a href="#projects" class="btn-primary">Explore my work</a>
             <a href="assets/resume.pdf" download class="btn-secondary">Resume <i class="fas fa-download"
                 style="font-size: 12px; margin-left: 5px;"></i></a>
           </div>
@@ -163,376 +97,122 @@
           </div>
         </div>
 
-        <!-- LEFT COLUMN: RESEARCH INTERESTS & CAREER VISION -->
-        <div class="about-left-col">
-
-          <!-- Research Interests Card with animated scrolling tag list -->
-          <div class="bento-card research-interests-card">
-            <div class="title-sm"><i class="fas fa-microscope"></i> Research Interests</div>
-            <div class="ticker-wrap">
-              <div class="ticker-content">
-                <div class="ticker-item"><i class="fas fa-atom"></i> Artificial Intelligence & ML</div>
-                <div class="ticker-item"><i class="fas fa-eye"></i> Computer Vision & Medical Imaging</div>
-                <div class="ticker-item"><i class="fas fa-brain"></i> Explainable AI (XAI)</div>
-                <div class="ticker-item"><i class="fas fa-network-wired"></i> Deep Learning & Transformers</div>
-                <div class="ticker-item"><i class="fas fa-language"></i> Natural Language Processing</div>
-                <div class="ticker-item"><i class="fas fa-project-diagram"></i> Multimodal AI Systems</div>
-                <div class="ticker-item"><i class="fas fa-heartbeat"></i> Healthcare & Diagnostics AI</div>
-                <div class="ticker-item"><i class="fas fa-shield-alt"></i> Uncertainty-Aware Learning</div>
-                <div class="ticker-item"><i class="fas fa-users-cog"></i> Human-Centered AI</div>
-
-                <!-- Duplicate for seamless scrolling -->
-                <div class="ticker-item"><i class="fas fa-atom"></i> Artificial Intelligence & ML</div>
-                <div class="ticker-item"><i class="fas fa-eye"></i> Computer Vision & Medical Imaging</div>
-                <div class="ticker-item"><i class="fas fa-brain"></i> Explainable AI (XAI)</div>
-                <div class="ticker-item"><i class="fas fa-network-wired"></i> Deep Learning & Transformers</div>
-                <div class="ticker-item"><i class="fas fa-language"></i> Natural Language Processing</div>
-              </div>
+        <!-- Research interests -->
+        <div class="bento-card research-interests-card span-2">
+          <div class="title-sm"><i class="fas fa-microscope"></i> Research Interests</div>
+          <div class="ticker-wrap">
+            <div class="ticker-content">
+              <div class="ticker-item"><i class="fas fa-atom"></i> Artificial Intelligence & ML</div>
+              <div class="ticker-item"><i class="fas fa-eye"></i> Computer Vision & Medical Imaging</div>
+              <div class="ticker-item"><i class="fas fa-brain"></i> Explainable AI (XAI)</div>
+              <div class="ticker-item"><i class="fas fa-network-wired"></i> Deep Learning & Transformers</div>
+              <div class="ticker-item"><i class="fas fa-language"></i> Natural Language Processing</div>
+              <div class="ticker-item"><i class="fas fa-project-diagram"></i> Multimodal AI Systems</div>
+              <div class="ticker-item"><i class="fas fa-heartbeat"></i> Healthcare & Diagnostics AI</div>
+              <div class="ticker-item"><i class="fas fa-shield-alt"></i> Uncertainty-Aware Learning</div>
+              <div class="ticker-item"><i class="fas fa-users-cog"></i> Human-Centered AI</div>
             </div>
           </div>
-
-          <!-- Career Vision Card with smooth slide/fade animations -->
-          <div class="bento-card career-vision-card">
-            <div class="title-sm"><i class="fas fa-road"></i> Career Vision</div>
-            <div class="vision-slider">
-              <div class="vision-slide active">
-                <p style="margin-bottom: 10px;"><strong>Goal:</strong> Contribute to impactful AI research while
-                  fostering innovation through teaching and collaboration.</p>
-                <p>Eager to explore new academic partnerships and publications.</p>
-              </div>
-              <div class="vision-slide">
-                <p style="margin-bottom: 10px;"><strong>Active Search:</strong> Actively seeking opportunities in
-                  Research Engineering, AI Research, Doctoral Studies, and Assistant Professor roles.</p>
-                <p>Ready to contribute to cutting-edge research teams.</p>
-              </div>
-              <div class="vision-slide">
-                <p style="margin-bottom: 10px;"><strong>Mentorship:</strong> Dedicated to advancing AI technologies and
-                  mentoring future computer science innovators.</p>
-                <p>Believer in human-centered AI and knowledge sharing.</p>
-              </div>
-            </div>
-            <div class="vision-dots">
-              <span class="dot active"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-            </div>
-          </div>
-
         </div>
 
-        <!-- RIGHT COLUMN: ABOUT ME -->
-        <div class="about-right-col">
-          <div class="bento-card">
+        <!-- ABOUT ME -->
+        <div class="bento-card span-2">
             <div class="about-text" style="display: flex; flex-direction: column; gap: 14px;">
               <p>I am <strong>Aswathy Jayakrishnan</strong>, an Assistant Professor and AI Research Engineer
                 specializing in Artificial Intelligence, Machine Learning, Computer Vision, Medical AI, and Natural
                 Language Processing. My work focuses on developing intelligent systems that bridge cutting-edge research
                 and real-world applications, with an emphasis on explainable, trustworthy, and deployable AI solutions.
               </p>
-              <p>Currently, I serve as an Assistant Professor at Adi Shankara Institute of Engineering and Technology,
+              <p>Currently, I serve as an Assistant Professor in the Department of Artificial Intelligence and Data
+                Science at Adi Shankara Institute of Engineering and Technology,
                 where I teach Computer Networks and Artificial Intelligence Laboratory courses while mentoring future
                 engineers. My research includes Diabetic Retinopathy grading using hybrid deep learning frameworks,
                 Facial Expression Recognition, NLP-based Question Answering systems, and Healthcare AI. I am passionate
                 about advancing AI through research, innovation, teaching, and academic collaboration.</p>
-            </div>
           </div>
         </div>
 
-        <!-- TECH ARSENAL HEADER -->
-        <div class="title-sm span-2" style="margin-top: 15px; margin-bottom: 0px;"><i class="fas fa-bolt"></i> Tech
-          Arsenal</div>
-
-        <!-- Languages -->
-        <div class="bento-card span-2">
-          <div
-            style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
-            Languages</div>
-          <div class="skills-wrapper">
-            <div class="skill-chip highlight">Python</div>
-            <div class="skill-chip highlight">C</div>
-            <div class="skill-chip highlight">C++</div>
-            <div class="skill-chip highlight">Java</div>
-            <div class="skill-chip">SQL</div>
-            <div class="skill-chip">HTML</div>
-            <div class="skill-chip">CSS</div>
-            <div class="skill-chip">Javascript</div>
-          </div>
-        </div>
-
-        <!-- AI/ML Concepts -->
-        <div class="bento-card">
-          <div
-            style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
-            AI/ML Concepts</div>
-          <div class="skills-wrapper">
-            <div class="skill-chip highlight">Transformers</div>
-            <div class="skill-chip highlight">CNNs</div>
-            <div class="skill-chip highlight">RAG</div>
-            <div class="skill-chip highlight">Vector Databases</div>
-          </div>
-        </div>
-
-        <!-- Frameworks & Tools -->
-        <div class="bento-card">
-          <div
-            style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
-            Frameworks & Tools</div>
-          <div class="skills-wrapper">
-            <div class="skill-chip highlight">Git</div>
-            <div class="skill-chip">IntelliJ IDEA</div>
-            <div class="skill-chip highlight">Streamlit</div>
-            <div class="skill-chip highlight">Flask</div>
-            <div class="skill-chip">MS Office</div>
-          </div>
-        </div>
-
-        <!-- Teaching Interests -->
-        <div class="bento-card">
-          <div
-            style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
-            Teaching Interests</div>
-          <div class="skills-wrapper">
-            <div class="skill-chip">AI</div>
-            <div class="skill-chip">Machine Learning</div>
-            <div class="skill-chip">Data Structures</div>
-            <div class="skill-chip">Python</div>
-            <div class="skill-chip">Deep Learning</div>
-            <div class="skill-chip">C Programming</div>
-          </div>
-        </div>
-
-        <!-- Soft Skills -->
-        <div class="bento-card">
-          <div
-            style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
-            Soft Skills</div>
-          <div class="skills-wrapper">
-            <div class="skill-chip">Communication</div>
-            <div class="skill-chip">Critical and Creative Thinking</div>
-            <div class="skill-chip">Time Management</div>
-          </div>
-        </div>
         <div class="section-bg-icon"><i class="fas fa-fingerprint"></i></div>
       </section>
 
-      <!-- ====== EDUCATION PAGE ====== -->
-      <section class="page-section" id="education">
+      <!-- ====== ACHIEVEMENTS PAGE ====== -->
+      <section class="page-section" id="achievements">
         <div class="section-heading span-2">
           <span class="section-heading-index">02</span>
-          <h2 class="section-heading-title grad-word">Education</h2>
+          <h2 class="section-heading-title grad-word">Achievements</h2>
         </div>
         <div class="bento-card span-2">
-          <div class="title-sm"><i class="fas fa-graduation-cap"></i> Academic Timeline</div>
-
-          <div class="timeline-item">
-            <div class="tl-date">2024-2026</div>
-            <div class="tl-title">Master of Technology (M.Tech)</div>
-            <div class="tl-desc">
-              <p>Computer Science and Engineering(AI & ML)
-                <br>CGPA : 9/10
-              </p>
-              <p style="margin-top: 8px; color: var(--accent-1);">Rajagiri School of Engineering & Technology</p>
+          <div class="title-sm"><i class="fas fa-trophy"></i> Honors &amp; Recognition</div>
+          <a href="assets/nptel_certificate.pdf"
+            target="_blank" style="text-decoration: none; color: inherit; display: block;">
+            <div class="publication-card">
+              <div class="pub-badge" style="padding: 15px;">
+                <span class="pub-year" style="font-size: 20px;">2025</span>
+                <span class="pub-type">NPTEL</span>
+              </div>
+              <div class="pub-content">
+                <div class="pub-status"><i class="fas fa-medal"></i> Elite Certification</div>
+                <h3 class="pub-title">Elite Nptel certification</h3>
+                <p class="pub-venue">
+                  Successfully completed a 12-week NPTEL online course on <strong>Introduction to Large Language Models
+                    (LLMs)</strong> offered by the Indian Institute of Technology Madras (IIT Madras) during
+                  July–October 2025. Earned an Elite certification with an overall score of 75%, demonstrating academic
+                  engagement with the field of Large Language Models and modern AI technologies.
+                </p>
+              </div>
             </div>
-          </div>
-
-          <div class="timeline-item" style="border-left-color:transparent; padding-bottom:0;">
-            <div class="tl-date">2020-2024</div>
-            <div class="tl-title">Bachelor of Technology (B.Tech)</div>
-            <div class="tl-desc">
-              <p>Computer Science and Engineering(Artificial Intelligience)
-                <br>CGPA : 8.05/10
-              </p>
-              <p style="margin-top: 8px; color: var(--accent-1);">Adi Shankara Institiue of Engineering and Technology
-              </p>
-
-            </div>
-          </div>
+          </a>
         </div>
-        <div class="section-bg-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="section-bg-icon"><i class="fas fa-award"></i></div>
       </section>
 
-      <!-- ====== EXPERIENCE PAGE ====== -->
-      <section class="page-section" id="experience">
+      <!-- ====== PUBLICATIONS PAGE ====== -->
+      <section class="page-section" id="publications">
         <div class="section-heading span-2">
           <span class="section-heading-index">03</span>
-          <h2 class="section-heading-title grad-word">Experience</h2>
+          <h2 class="section-heading-title grad-word">Publications</h2>
         </div>
-        <!-- EXPERIENCE -->
         <div class="bento-card span-2">
-          <div class="title-sm"><i class="fas fa-briefcase"></i> Career Timeline</div>
-
-          <div class="timeline-item">
-            <div class="tl-date">Jun 2026 - Present</div>
-            <div class="tl-title">Assistant Professor (AI & ML)</div>
-            <div class="tl-desc">
-              <p style="margin-top: 4px; color: var(--accent-1); font-weight: 600; margin-bottom: 6px;">Adi Shankara
-                Institute of Engineering and Technology</p>
-              <p>Teaching Computer Networks (Theory & Laboratory) and Artificial Intelligence Laboratory courses while
-                mentoring undergraduate students in AI and computing.</p>
+          <div class="title-sm"><i class="fas fa-file-alt"></i> Research Output</div>
+          <div class="publication-card">
+            <div class="pub-badge">
+              <span class="pub-year">2026</span>
+              <span class="pub-type">Conference</span>
             </div>
-          </div>
-
-          <div class="timeline-item" style="border-left-color:transparent; padding-bottom: 0;">
-            <div class="tl-date">Aug 2025 - May 2026</div>
-            <div class="tl-title">Intern - Mastermine Technologies</div>
-            <div class="tl-desc">
-              <p style="margin-bottom: 10px;">Contributed to the development of <strong>Clickmomentz</strong>, a
-                production-grade desktop application for professional photographers, working across backend (Spring
-                Boot), React.js, and Electron.js integration layers.</p>
-            </div>
-          </div>
-
-          <div id="experience-more" hidden>
-            <div class="timeline-item">
-              <div class="tl-date">Dec 2025 - Mar 2026</div>
-              <div class="tl-title">Teaching Assistant</div>
-              <div class="tl-desc">
-                <p style="margin-bottom: 10px;">Guided undergraduate engineering students in Python Programming, Data Structures, and Database Management Systems (DBMS). Conducted code review sessions and assisted faculty in laboratory examinations and coursework grading.</p>
-                <div class="skills-wrapper">
-                  <span class="skill-chip">Python Programming</span><span class="skill-chip">DBMS &amp; SQL</span>
-                  <span class="skill-chip">Data Structures</span><span class="skill-chip">Student Mentoring</span>
-                </div>
-              </div>
-            </div>
-            <div class="timeline-item" style="border-left-color:transparent; padding-bottom:0;">
-              <div class="tl-date">May 2023 - Jun 2023</div>
-              <div class="tl-title">AI / NLP Intern</div>
-              <div class="tl-desc">
-                <p style="margin-bottom: 10px;">Developed an NLP-based emotion detection system that classifies textual data (tweets) into multiple emotional categories using machine learning techniques. Implemented preprocessing, feature extraction (TF-IDF), and classification models for emotion prediction.</p>
-                <div class="skills-wrapper">
-                  <span class="skill-chip highlight">Natural Language Processing</span><span class="skill-chip highlight">Python</span>
-                  <span class="skill-chip highlight">TF-IDF</span><span class="skill-chip">Scikit-Learn</span><span class="skill-chip">Sentiment Analysis</span>
-                </div>
-                <a href="https://github.com/aswathyjk472/Tweet-Emotion-Recognition" target="_blank" rel="noopener noreferrer">View Tweet Emotion Recognition Project on GitHub</a>
+            <div class="pub-content">
+              <div class="pub-status"><i class="fas fa-certificate"></i> Presented Paper</div>
+              <h3 class="pub-title">An Evidential Hybrid Dual-Stream Framework for Diabetic Retinopathy Grading Using Fundus Images</h3>
+              <p class="pub-venue">
+                Presented research paper in the Proceedings of the <strong>International Conference on Cognitive
+                  Informatics Engineering and Technology (ICCET 2026)</strong>.
+              </p>
+              <div class="pub-meta">
+                <span class="pub-isbn"><i class="fas fa-barcode"></i> ISBN: 978-81-69206-98-3</span>
               </div>
             </div>
           </div>
-          <div class="section-read-more-wrap">
-            <button type="button" class="section-read-more-btn" data-expand-toggle="experience-more" aria-expanded="false" aria-controls="experience-more"><span>Read More</span></button>
+          <div class="publication-card">
+            <div class="pub-badge">
+              <span class="pub-year">2026</span>
+              <span class="pub-type">Conference</span>
+            </div>
+            <div class="pub-content">
+              <h3 class="pub-title">HalluChain: Measuring and Controlling Cascade Hallucination Propagation in Multi-Agent LLM Pipelines</h3>
+              <p class="pub-venue">International Conference on Innovations in Mechanical, Robotics, Computing and Biomedical Engineering (ICIMRBE 2026).</p>
+              <div class="pub-meta">
+                <a href="https://doi.org/10.1109/ICIMRBE70745.2026.11709899" target="_blank" rel="noopener noreferrer">View publication</a>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="section-bg-icon" style="display: flex; gap: 2vw; align-items: baseline;"><i
-            class="fas fa-laptop-code"></i><i class="fas fa-user-tie" style="font-size: 0.6em;"></i></div>
-      </section>
-
-      <!-- ====== CERTIFICATIONS PAGE ====== -->
-      <section class="page-section" id="certifications">
-        <div class="section-heading span-2">
-          <span class="section-heading-index">04</span>
-          <h2 class="section-heading-title grad-word">Certifications</h2>
-        </div>
-
-        <!-- Featured Certifications Overview -->
-        <div class="bento-card span-2">
-          <div class="title-sm"><i class="fas fa-award"></i> Featured Credentials</div>
-
-          <ul style="margin-left: 20px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 10px;">
-            <li style="margin-bottom: 10px;">
-              <strong>Introduction to Large Language Models</strong> &mdash; <span
-                style="color: var(--accent-1);">NPTEL</span> (Jul 2025)
-              <a href="assets/nptel_certificate.pdf" target="_blank"
-                style="margin-left: 8px; color: var(--text-muted); font-size: 12px; text-decoration: none;">
-                <i class="fas fa-file-pdf"></i> PDF
-              </a>
-            </li>
-            <li style="margin-bottom: 10px;">
-              <strong>Introduction to Large Language Models</strong> &mdash; <span
-                style="color: var(--accent-1);">Coursera</span> (Apr 2025)
-            </li>
-            <li style="margin-bottom: 10px;">
-              <strong>Generative AI for UX Designers</strong> &mdash; <span
-                style="color: var(--accent-1);">Coursera</span> (Apr 2025)
-            </li>
-            <li style="margin-bottom: 10px;">
-              <strong>Intro to Generative AI Learning Path</strong> &mdash; <span style="color: var(--accent-1);">Google
-                Cloud</span> (Apr 2025)
-            </li>
-          </ul>
-
-          <div id="certifications-more" hidden>
-            <ul style="margin-left: 20px; color: var(--text-secondary); line-height: 1.8;">
-              <li><strong>Prompt Engineering</strong> — Infosys Springboard (Apr 2025)</li>
-              <li><strong>Training &amp; Internship in Python/AI</strong> — LCC Computer Education (Jun 2022)</li>
-              <li><strong>Introduction to Python</strong> — HCL GUVI (Verified)</li>
-              <li><strong>Introduction to Python &amp; Cybersecurity</strong> — DevTown (Verified)</li>
-              <li><strong>Introduction to Microsoft Excel</strong> — Coursera Project Network (Dec 2024)</li>
-            </ul>
-          </div>
-          <div class="section-read-more-wrap">
-            <button type="button" class="section-read-more-btn" data-expand-toggle="certifications-more" aria-expanded="false" aria-controls="certifications-more"><span>Read More</span></button>
-          </div>
-        </div>
-
-        <div class="section-bg-icon"><i class="fas fa-award"></i></div>
+        <div class="section-bg-icon"><i class="fas fa-book-open"></i></div>
       </section>
 
       <!-- ====== PROJECTS PAGE ====== -->
       <section class="page-section" id="projects">
         <div class="section-heading span-2">
-          <span class="section-heading-index">05</span>
+          <span class="section-heading-index">04</span>
           <h2 class="section-heading-title grad-word">Projects</h2>
-        </div>
-
-        <!-- PROJECT 1 -->
-        <div class="bento-card span-2">
-          <div class="project-card">
-            <div>
-              <div class="proj-cat">Production App Development</div>
-              <div class="proj-title" style="display: flex; align-items: baseline; gap: 15px; flex-wrap: wrap;">
-                <a href="#" style="display: inline-flex; align-items: center; gap: 8px;">
-                  Health Mind AI <i class="fas fa-external-link-alt" style="font-size: 13px;"></i>
-                </a>
-                <span style="font-size: 13px; color: var(--accent-2); font-weight: 500;">Nov 2025 - Present &bull; In
-                  Progress Work</span>
-              </div>
-              <!-- Progress Bar -->
-              <div class="proj-progress-container" style="margin-top: 15px; max-width: 280px; margin-bottom: 5px;">
-                <div
-                  style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 5px;">
-                  <span>Development Progress</span>
-                  <span style="font-weight: 600; color: var(--accent-1);">50%</span>
-                </div>
-                <div class="proj-progress-bar">
-                  <div class="proj-progress-fill"></div>
-                </div>
-              </div>
-            </div>
-            <div class="proj-desc expandable-project" id="project-details-1" data-collapsed="true"
-              style="-webkit-line-clamp: unset; line-clamp: unset; display: block;">
-              <p style="margin-bottom: 10px; line-height: 1.6;">A comprehensive health surveillance platform pushing the
-                boundaries of autonomous precision health. It integrates high-performance local AI to analyze everything
-                from chest X-rays to real-time gait kinematics — all running locally to ensure strict "Zero-Knowledge"
-                encryption and uncompromising user privacy.</p>
-
-              <strong style="color: var(--text-main);">Key Highlights:</strong>
-              <ul
-                style="margin-left: 20px; list-style-type: none; margin-bottom: 15px; margin-top: 5px; line-height: 1.6;">
-                <li style="margin-bottom: 5px;">🧠 <strong>11 Multi-Modal AI Engines:</strong> Integrated diagnostic
-                  tools for Radiology (DenseNet/ViT), Dermatology, Ophthalmology, Hematology OCR, and more.</li>
-                <li style="margin-bottom: 5px;">🔒 <strong>Uncompromised Privacy:</strong> Built a HIPAA-ready,
-                  AES-256-GCM encrypted "Shielded Health Vault" featuring biometric passkeys and federated learning
-                  readiness.</li>
-                <li style="margin-bottom: 5px;">🤖 <strong>Local AI Companion:</strong> Deployed localized LLMs (Qwen
-                  2.5) with Identity-Aware RAG for private visual Q&A on medical reports.</li>
-                <li>⚙️ <strong>Neurological Suite:</strong> Implemented real-time MediaPipe-powered gait analysis and
-                  vocal biomarker detection for early neurological monitoring.</li>
-              </ul>
-
-              <strong style="color: var(--text-main);">Core Technologies & Skills:</strong>
-              <div class="skills-wrapper" style="margin-top: 10px;">
-                <div class="skill-chip">Next.js</div>
-                <div class="skill-chip">FastAPI</div>
-                <div class="skill-chip">PyTorch</div>
-                <div class="skill-chip">Python</div>
-                <div class="skill-chip">RAG</div>
-                <div class="skill-chip">Vector Databases</div>
-                <div class="skill-chip">OCR</div>
-                <div class="skill-chip">Zero Trust Security</div>
-                <div class="skill-chip">HL7 & FHIR Standards</div>
-              </div>
-              <button type="button" class="section-read-more-btn project-read-more" data-expand-toggle="project-details-1" aria-expanded="false" aria-controls="project-details-1"><span>Read More</span></button>
-            </div>
-          </div>
         </div>
 
         <!-- PROJECT 2 (DR Detection) -->
@@ -726,69 +406,315 @@
             </div>
           </div>
         </div>
-        <div class="section-bg-icon"><i class="fas fa-cubes"></i></div>
-      </section>
 
-      <!-- ====== PUBLICATIONS PAGE ====== -->
-      <section class="page-section" id="publications">
-        <div class="section-heading span-2">
-          <span class="section-heading-index">06</span>
-          <h2 class="section-heading-title grad-word">Publications</h2>
-        </div>
+        <!-- PROJECT 6 (Helmet Detection) -->
         <div class="bento-card span-2">
-          <div class="title-sm"><i class="fas fa-file-alt"></i> Research Output</div>
-          <div class="publication-card">
-            <div class="pub-badge">
-              <span class="pub-year">2026</span>
-              <span class="pub-type">Conference</span>
-            </div>
-            <div class="pub-content">
-              <div class="pub-status"><i class="fas fa-certificate"></i> Presented Paper</div>
-              <h3 class="pub-title">Research Paper Presentation in Cognitive Informatics</h3>
-              <p class="pub-venue">
-                Presented research paper in the Proceedings of the <strong>International Conference on Cognitive
-                  Informatics Engineering and Technology (ICCET 2026)</strong>.
-              </p>
-              <div class="pub-meta">
-                <span class="pub-isbn"><i class="fas fa-barcode"></i> ISBN: 978-81-69206-98-3</span>
+          <div class="project-card">
+            <div>
+              <div class="proj-cat">Computer Vision</div>
+              <div class="proj-title">
+                <a href="https://github.com/aswathyjk472/Helmet-detection-and-counting-" target="_blank" rel="noopener noreferrer"
+                  style="display: inline-flex; align-items: center; gap: 8px;">
+                  Helmet Detection and Line Counting <i class="fas fa-external-link-alt" style="font-size: 13px;"></i>
+                </a>
               </div>
+              <p class="proj-cat">GitHub repository requires access</p>
+            </div>
+            <div class="proj-desc expandable-project" id="project-details-6" data-collapsed="true"
+              style="-webkit-line-clamp: unset; line-clamp: unset; display: block;">
+              <p style="margin-bottom: 10px; line-height: 1.6;">A computer vision project that detects riders,
+                classifies helmet use, and counts people crossing a configurable line in video.</p>
+
+              <strong style="color: var(--text-main);">Key Features:</strong>
+              <ul style="margin-left: 20px; margin-bottom: 15px; margin-top: 5px; line-height: 1.6;">
+                <li>Uses an OpenCV person detector and a scikit-learn classifier to identify helmet use.</li>
+                <li>Tracks people across video frames and counts line crossings in one or both directions.</li>
+                <li>Supports video, webcam, and image input; line counting requires motion in video.</li>
+              </ul>
+
+              <strong style="color: var(--text-main);">Core Technologies:</strong>
+              <div class="skills-wrapper" style="margin-top: 10px;">
+                <div class="skill-chip">Python</div>
+                <div class="skill-chip">OpenCV</div>
+                <div class="skill-chip">Scikit-learn</div>
+                <div class="skill-chip">HOG Features</div>
+                <div class="skill-chip">Object Tracking</div>
+              </div>
+              <button type="button" class="section-read-more-btn project-read-more" data-expand-toggle="project-details-6" aria-expanded="false" aria-controls="project-details-6"><span>Read More</span></button>
             </div>
           </div>
         </div>
-        <div class="section-bg-icon"><i class="fas fa-book-open"></i></div>
+        <div class="section-bg-icon"><i class="fas fa-cubes"></i></div>
       </section>
 
-      <!-- ====== ACHIEVEMENTS PAGE ====== -->
-      <section class="page-section" id="achievements">
+      <!-- ====== EXPERIENCE PAGE ====== -->
+      <section class="page-section" id="experience">
         <div class="section-heading span-2">
-          <span class="section-heading-index">07</span>
-          <h2 class="section-heading-title grad-word">Achievements</h2>
+          <span class="section-heading-index">05</span>
+          <h2 class="section-heading-title grad-word">Experience</h2>
         </div>
+        <!-- EXPERIENCE -->
         <div class="bento-card span-2">
-          <div class="title-sm"><i class="fas fa-trophy"></i> Honors &amp; Recognition</div>
-          <a href="file:///C:/Users/aswat/Downloads/Introduction%20to%20Large%20Language%20Models%20(LLMs).pdf"
-            target="_blank" style="text-decoration: none; color: inherit; display: block;">
-            <div class="publication-card">
-              <div class="pub-badge" style="padding: 15px;">
-                <span class="pub-year" style="font-size: 20px;">2025</span>
-                <span class="pub-type">NPTEL</span>
-              </div>
-              <div class="pub-content">
-                <div class="pub-status"><i class="fas fa-medal"></i> Elite Certification</div>
-                <h3 class="pub-title">Elite Nptel certification</h3>
-                <p class="pub-venue">
-                  Successfully completed a 12-week NPTEL online course on <strong>Introduction to Large Language Models
-                    (LLMs)</strong> offered by the Indian Institute of Technology Madras (IIT Madras) during
-                  July–October 2025. Earned an Elite certification with an overall score of 75%, demonstrating academic
-                  engagement with the field of Large Language Models and modern AI technologies.
-                </p>
+          <div class="title-sm"><i class="fas fa-briefcase"></i> Career Timeline</div>
+
+          <div class="timeline-item">
+            <div class="tl-date">Jun 2026 - Present &bull; Full-time</div>
+            <div class="tl-title">Assistant Professor (AI & ML)</div>
+            <div class="tl-desc">
+              <p style="margin-top: 4px; color: var(--accent-1); font-weight: 600; margin-bottom: 6px;">Adi Shankara
+                Institute of Engineering and Technology</p>
+              <p>Teaching Computer Networks (Theory & Laboratory) and Artificial Intelligence Laboratory courses while
+                mentoring undergraduate students in AI and computing.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="tl-date">Jul 2025 - Jun 2026 &bull; Full-time &bull; Hybrid</div>
+            <div class="tl-title">Software Engineer</div>
+            <div class="tl-desc">
+              <p style="margin-top: 4px; color: var(--accent-1); font-weight: 600; margin-bottom: 6px;">Mastermine Technologies</p>
+              <p style="margin-bottom: 10px;">Contributed to the development of <strong>Clickmomentz</strong>, a
+                production-grade desktop application for professional photographers, working across backend (Spring
+                Boot), React.js, and Electron.js integration layers, as well as multi-agent LLM-based analytics.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="tl-date">Dec 2025 - Mar 2026 &bull; Part-time &bull; On-site</div>
+            <div class="tl-title">Teaching Assistant</div>
+            <div class="tl-desc">
+              <p style="margin-top: 4px; color: var(--accent-1); font-weight: 600; margin-bottom: 6px;">Rajagiri School of Engineering &amp; Technology</p>
+              <p style="margin-bottom: 10px;">Guided undergraduate engineering students in Python Programming, Data Structures, and Database Management Systems (DBMS). Conducted code review sessions and assisted faculty in laboratory examinations and coursework grading.</p>
+              <div class="skills-wrapper">
+                <span class="skill-chip">Python Programming</span><span class="skill-chip">DBMS &amp; SQL</span>
+                <span class="skill-chip">Data Structures</span><span class="skill-chip">Student Mentoring</span>
               </div>
             </div>
-          </a>
+          </div>
+          <div class="timeline-item" style="border-left-color:transparent; padding-bottom:0;">
+            <div class="tl-date">May 2023 - Jun 2023 &bull; Internship &bull; On-site</div>
+            <div class="tl-title">ICT Academy Intern</div>
+            <div class="tl-desc">
+              <p style="margin-top: 4px; color: var(--accent-1); font-weight: 600; margin-bottom: 6px;">ICT Academy of Kerala</p>
+              <p style="margin-bottom: 10px;">Developed an NLP-based emotion detection system that classifies textual data (tweets) into multiple emotional categories using machine learning techniques. Implemented preprocessing, feature extraction (TF-IDF), and classification models for emotion prediction.</p>
+              <div class="skills-wrapper">
+                <span class="skill-chip highlight">Natural Language Processing</span><span class="skill-chip highlight">Python</span>
+                <span class="skill-chip highlight">TF-IDF</span><span class="skill-chip">Scikit-Learn</span><span class="skill-chip">Sentiment Analysis</span>
+              </div>
+              <a href="https://github.com/aswathyjk472/Tweet-Emotion-Recognition" target="_blank" rel="noopener noreferrer">View Tweet Emotion Recognition Project on GitHub</a>
+            </div>
+          </div>
         </div>
-        <div class="section-bg-icon"><i class="fas fa-award"></i></div>
+        <div class="section-bg-icon" style="display: flex; gap: 2vw; align-items: baseline;"><i
+            class="fas fa-laptop-code"></i><i class="fas fa-user-tie" style="font-size: 0.6em;"></i></div>
       </section>
 
+      <!-- ====== EDUCATION PAGE ====== -->
+      <section class="page-section" id="education">
+        <div class="section-heading span-2">
+          <span class="section-heading-index">06</span>
+          <h2 class="section-heading-title grad-word">Education</h2>
+        </div>
+        <div class="bento-card span-2">
+          <div class="title-sm"><i class="fas fa-graduation-cap"></i> Academic Timeline</div>
+
+          <div class="timeline-item">
+            <div class="tl-date">Aug 2024 - May 2026</div>
+            <div class="tl-title">Master of Technology (M.Tech)</div>
+            <div class="tl-desc">
+              <p>Computer Science and Engineering (Artificial Intelligence and Machine Learning)
+                <br>CGPA : 9/10
+              </p>
+              <p style="margin-top: 8px; color: var(--accent-1);">Rajagiri School of Engineering & Technology</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="tl-date">Oct 2020 - Jun 2024</div>
+            <div class="tl-title">Bachelor of Technology (B.Tech)</div>
+            <div class="tl-desc">
+              <p>Computer Science and Engineering (Artificial Intelligence)
+                <br>CGPA : 8.05/10
+              </p>
+              <p style="margin-top: 8px; color: var(--accent-1);">Adi Shankara Institute of Engineering and Technology, Kalady
+              </p>
+              <p>Activities and societies: IEEE Student Branch</p>
+              <p>Skills: Deep Learning, Flask</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="tl-date">2019 - 2020</div>
+            <div class="tl-title">Higher Secondary</div>
+            <div class="tl-desc">
+              <p>Mathematics and Computer Science<br>Grade: 88%</p>
+              <p style="margin-top: 8px; color: var(--accent-1);">Bhavan's Vidya Mandir, Elamakkara</p>
+            </div>
+          </div>
+
+          <div class="timeline-item" style="border-left-color:transparent; padding-bottom:0;">
+            <div class="tl-title">High School</div>
+            <div class="tl-desc">
+              <p>Grade: 86.4%</p>
+              <p style="margin-top: 8px; color: var(--accent-1);">Bhavan's Vidya Mandir, Elamakkara</p>
+            </div>
+          </div>
+        </div>
+        <div class="section-bg-icon"><i class="fas fa-graduation-cap"></i></div>
+      </section>
+
+      <!-- ====== SKILLS PAGE ====== -->
+      <section class="page-section" id="skills">
+        <div class="section-heading span-2">
+          <span class="section-heading-index">07</span>
+          <h2 class="section-heading-title grad-word">Skills</h2>
+        </div>
+
+        <div class="bento-card span-2">
+          <!-- Languages -->
+          <div class="skills-group">
+            <div
+              style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
+              Languages</div>
+            <div class="skills-wrapper">
+              <div class="skill-chip highlight"><i class="fas fa-code" aria-hidden="true"></i> Python</div>
+              <div class="skill-chip highlight"><i class="fas fa-code" aria-hidden="true"></i> C</div>
+              <div class="skill-chip highlight"><i class="fas fa-code" aria-hidden="true"></i> C++</div>
+              <div class="skill-chip highlight"><i class="fas fa-code" aria-hidden="true"></i> Java</div>
+              <div class="skill-chip"><i class="fas fa-code" aria-hidden="true"></i> SQL</div>
+              <div class="skill-chip"><i class="fas fa-code" aria-hidden="true"></i> HTML</div>
+              <div class="skill-chip"><i class="fas fa-code" aria-hidden="true"></i> CSS</div>
+              <div class="skill-chip"><i class="fas fa-code" aria-hidden="true"></i> Javascript</div>
+            </div>
+          </div>
+
+          <!-- AI/ML Concepts -->
+          <div class="skills-group">
+            <div
+              style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
+              AI/ML Concepts</div>
+            <div class="skills-wrapper">
+              <div class="skill-chip highlight"><i class="fas fa-brain" aria-hidden="true"></i> Transformers</div>
+              <div class="skill-chip highlight"><i class="fas fa-brain" aria-hidden="true"></i> CNNs</div>
+              <div class="skill-chip highlight"><i class="fas fa-brain" aria-hidden="true"></i> RAG</div>
+              <div class="skill-chip highlight"><i class="fas fa-brain" aria-hidden="true"></i> Vector Databases</div>
+            </div>
+          </div>
+
+          <!-- Frameworks & Tools -->
+          <div class="skills-group">
+            <div
+              style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
+              Frameworks & Tools</div>
+            <div class="skills-wrapper">
+              <div class="skill-chip highlight"><i class="fas fa-tools" aria-hidden="true"></i> Git</div>
+              <div class="skill-chip"><i class="fas fa-tools" aria-hidden="true"></i> IntelliJ IDEA</div>
+              <div class="skill-chip highlight"><i class="fas fa-tools" aria-hidden="true"></i> Streamlit</div>
+              <div class="skill-chip highlight"><i class="fas fa-tools" aria-hidden="true"></i> Flask</div>
+              <div class="skill-chip"><i class="fas fa-tools" aria-hidden="true"></i> MS Office</div>
+            </div>
+          </div>
+
+          <!-- Teaching Interests -->
+          <div class="skills-group">
+            <div
+              style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
+              Teaching Interests</div>
+            <div class="skills-wrapper">
+              <div class="skill-chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> AI</div>
+              <div class="skill-chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Machine Learning</div>
+              <div class="skill-chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Data Structures</div>
+              <div class="skill-chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Python</div>
+              <div class="skill-chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Deep Learning</div>
+              <div class="skill-chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> C Programming</div>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="skills-group">
+            <div
+              style="font-size: 14px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600;">
+              Soft Skills</div>
+            <div class="skills-wrapper">
+              <div class="skill-chip"><i class="fas fa-users" aria-hidden="true"></i> Communication</div>
+              <div class="skill-chip"><i class="fas fa-users" aria-hidden="true"></i> Critical and Creative Thinking</div>
+              <div class="skill-chip"><i class="fas fa-users" aria-hidden="true"></i> Time Management</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-bg-icon"><i class="fas fa-bolt"></i></div>
+      </section>
+
+      <!-- ====== CERTIFICATIONS PAGE ====== -->
+      <section class="page-section" id="certifications">
+        <div class="section-heading span-2">
+          <span class="section-heading-index">08</span>
+          <h2 class="section-heading-title grad-word">Certifications</h2>
+        </div>
+
+        <!-- Featured Certifications Overview -->
+        <div class="bento-card span-2">
+          <div class="title-sm"><i class="fas fa-award"></i> Featured Credentials</div>
+
+          <ul style="margin-left: 20px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 10px;">
+            <li style="margin-bottom: 10px;">
+              <strong>Cyber First Responder Awareness Programme</strong> &mdash; <span
+                style="color: var(--accent-1);">Kerala Police Cyberdome</span> (Dec 2026)
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Faculty Development Program on Build Multi-Agent AI Systems with Lang Graph</strong> &mdash; <span
+                style="color: var(--accent-1);">Innomatics Research Labs</span> (Nov 2026)
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Cyber Security Foundation</strong> &mdash; <span
+                style="color: var(--accent-1);">Infosys Springboard</span> (Nov 2026)
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Faculty Development Programme on Integrated Computer Networking: Theory to Practice</strong> &mdash; <span
+                style="color: var(--accent-1);">Marian Engineering College, Trivandrum</span> (Jun 2026)
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Faculty Development Programme on AI-Based Predictive Analytics for Disease Diagnosis and Healthcare Monitoring</strong> &mdash; <span
+                style="color: var(--accent-1);">Rajagiri School of Engineering &amp; Technology</span> (Mar 2026)
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Introduction to Large Language Models</strong> &mdash; <span
+                style="color: var(--accent-1);">NPTEL</span> (Jul 2025)
+              <a href="assets/nptel_certificate.pdf" target="_blank"
+                style="margin-left: 8px; color: var(--text-muted); font-size: 12px; text-decoration: none;">
+                <i class="fas fa-file-pdf"></i> PDF
+              </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Introduction to Large Language Models</strong> &mdash; <span
+                style="color: var(--accent-1);">Coursera</span> (Apr 2025)
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Generative AI for UX Designers</strong> &mdash; <span
+                style="color: var(--accent-1);">Coursera</span> (Apr 2025)
+            </li>
+            <li style="margin-bottom: 10px;">
+              <strong>Intro to Generative AI Learning Path</strong> &mdash; <span style="color: var(--accent-1);">Google
+                Cloud</span> (Apr 2025)
+            </li>
+          </ul>
+
+          <div id="certifications-more" hidden>
+            <ul style="margin-left: 20px; color: var(--text-secondary); line-height: 1.8;">
+              <li><strong>Prompt Engineering</strong> — Infosys Springboard (Apr 2025)</li>
+              <li><strong>Training &amp; Internship in Python/AI</strong> — LCC Computer Education (Jun 2022)</li>
+              <li><strong>Introduction to Python</strong> — HCL GUVI (Verified)</li>
+              <li><strong>Introduction to Python &amp; Cybersecurity</strong> — DevTown (Verified)</li>
+              <li><strong>Introduction to Microsoft Excel</strong> — Coursera Project Network (Dec 2024)</li>
+            </ul>
+          </div>
+          <div class="section-read-more-wrap">
+            <button type="button" class="section-read-more-btn" data-expand-toggle="certifications-more" aria-expanded="false" aria-controls="certifications-more"><span>Read More</span></button>
+          </div>
+        </div>
+
+        <div class="section-bg-icon"><i class="fas fa-award"></i></div>
+      </section>
 
       <!-- ====== CONTACT PAGE ====== -->
       <section class="page-section" id="contact">
@@ -802,8 +728,7 @@
             <div class="contact-info-panel">
               <h3 class="contact-info-title">Let's build something together</h3>
               <p class="contact-info-text">
-                I am open to talking about research projects, full-stack developments, or internship and full-time
-                opportunities.
+                I'm open to conversations about AI research, teaching, and opportunities to collaborate.
               </p>
 
               <div class="contact-details-grid">
@@ -846,39 +771,6 @@
     </main>
   </div>
 
-  <!-- AI floating widget -->
-  <div class="ai-widget" id="ai-widget" aria-hidden="true" role="dialog" aria-label="AI Assistant Chat">
-    <div class="ai-widget-header">
-      <div class="ai-widget-title"><i class="fas fa-robot"></i><span style="font-size:13px;">Assistant</span></div>
-      <div>
-        <button id="ai-minimize-btn" class="ai-widget-close" aria-label="Minimize assistant">_</button>
-        <button id="ai-close-btn" class="ai-widget-close" aria-label="Close assistant">&times;</button>
-      </div>
-    </div>
-    <div class="ai-widget-body">
-      <!-- Reuse assistant chat window content -->
-      <div class="assistant-chat-window" aria-live="polite">
-        <div class="assistant-message assistant-message-bot">
-          <span class="assistant-avatar"><i class="fas fa-sparkles"></i></span>
-          <div class="assistant-bubble">
-            Hi! I'm Aswathy's portfolio assistant. Click any question on the left to learn more.
-          </div>
-        </div>
-        <div class="assistant-message assistant-message-user">
-          <span class="assistant-avatar"><i class="fas fa-user"></i></span>
-          <div class="assistant-bubble" id="ai-widget-question-output">Who are you?</div>
-        </div>
-        <div class="assistant-message assistant-message-bot">
-          <span class="assistant-avatar"><i class="fas fa-robot"></i></span>
-          <div class="assistant-bubble assistant-bubble-answer" id="ai-widget-answer-output">
-            I am Aswathy Jayakrishnan, an Assistant Professor and AI &amp; ML Engineer specializing in Computer
-            Vision, Medical AI, Natural Language Processing, and research-driven intelligent systems.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     // SPA Dynamic Navigation Logic
     const sections = document.querySelectorAll('.page-section');
@@ -891,6 +783,7 @@
         mobileMenuToggle.classList.toggle('active');
         navLinksContainer.classList.toggle('active');
         document.body.classList.toggle('mobile-menu-open');
+        mobileMenuToggle.setAttribute('aria-expanded', String(mobileMenuToggle.classList.contains('active')));
       });
     }
 
@@ -906,6 +799,7 @@
         mobileMenuToggle.classList.remove('active');
         navLinksContainer.classList.remove('active');
         document.body.classList.remove('mobile-menu-open');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
       }
     }
 
@@ -963,97 +857,6 @@
         const homeSection = document.getElementById('home');
         if (homeSection) homeSection.classList.add('active');
       }
-    });
-
-    // Career Vision Slider
-    const slides = document.querySelectorAll('.vision-slide');
-    const dots = document.querySelectorAll('.vision-dots .dot');
-    let currentSlide = 0;
-    let slideInterval;
-
-    function showSlide(index) {
-      if (slides.length === 0) return;
-      slides.forEach(slide => slide.classList.remove('active'));
-      dots.forEach(dot => dot.classList.remove('active'));
-
-      currentSlide = (index + slides.length) % slides.length;
-      slides[currentSlide].classList.add('active');
-      if (dots[currentSlide]) {
-        dots[currentSlide].classList.add('active');
-      }
-    }
-
-    function nextSlide() {
-      showSlide(currentSlide + 1);
-    }
-
-    function startSlideShow() {
-      stopSlideShow();
-      slideInterval = setInterval(nextSlide, 5000);
-    }
-
-    function stopSlideShow() {
-      if (slideInterval) {
-        clearInterval(slideInterval);
-      }
-    }
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        showSlide(index);
-        startSlideShow(); // Reset interval on manual click
-      });
-    });
-
-    // Initialize slideshow
-    if (slides.length > 0) {
-      startSlideShow();
-    }
-
-    // Portfolio AI Assistant
-    const assistantReplies = {
-      intro: {
-        question: 'Who are you?',
-        answer: `I am Aswathy Jayakrishnan, an Assistant Professor and AI & ML Engineer specializing in Computer Vision, Medical AI, Natural Language Processing, and research-driven intelligent systems.`
-      },
-      research: {
-        question: 'What are your research interests?',
-        answer: `My research interests include Artificial Intelligence, Machine Learning, Computer Vision, Medical Imaging, Explainable AI, Deep Learning, Transformers, Natural Language Processing, and multimodal AI systems for real-world impact.`
-      },
-      projects: {
-        question: 'Tell me about your projects',
-        answer: `My portfolio features projects such as Health Mind AI, an AI-powered health surveillance platform, an ensembled explainable diabetic retinopathy detection model, and VideoQuest, a question-answering system for YouTube content using NLP.`
-      },
-      certifications: {
-        question: 'What certifications do you have?',
-        answer: `I have certifications from NPTEL, Coursera, and Google Cloud, including Introduction to Large Language Models, Generative AI for UX Designers, and Intro to Generative AI Learning Path.`
-      },
-      contact: {
-        question: 'How can I contact you?',
-        answer: `You can reach me by email at aswathyjayakrishnan2@gmail.com, by phone at +91 9645029641, or from Ernakulam, Kerala, India. You can also use the Connect button in the Contact section.`
-      }
-    };
-
-    const assistantButtons = document.querySelectorAll('[data-assistant-question]');
-    const assistantQuestionOutput = document.getElementById('assistant-question-output');
-    const assistantAnswerOutput = document.getElementById('assistant-answer-output');
-
-    function updateAssistantResponse(key) {
-      const selectedReply = assistantReplies[key];
-      if (!selectedReply || !assistantQuestionOutput || !assistantAnswerOutput) return;
-
-      assistantQuestionOutput.textContent = selectedReply.question;
-      assistantAnswerOutput.textContent = selectedReply.answer;
-
-      assistantButtons.forEach((button) => {
-        button.classList.toggle('active', button.dataset.assistantQuestion === key);
-      });
-    }
-
-    assistantButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        updateAssistantResponse(button.dataset.assistantQuestion);
-      });
     });
 
     document.querySelectorAll('.project-read-more').forEach((button) => {
@@ -1157,259 +960,6 @@
       animate();
     }
 
-    // Disable right-click on all images
-    document.addEventListener('contextmenu', (e) => {
-      if (e.target.tagName === 'IMG') {
-        e.preventDefault();
-      }
-    });
-
-    // Disable copy, cut, paste, and image dragging
-    document.addEventListener('copy', (e) => e.preventDefault());
-    document.addEventListener('cut', (e) => e.preventDefault());
-    document.addEventListener('paste', (e) => e.preventDefault());
-    document.addEventListener('dragstart', (e) => {
-      if (e.target.tagName === 'IMG') {
-        e.preventDefault();
-      }
-    });
-
-    // AI widget toggle logic
-    const aiToggleBtn = document.getElementById('ai-toggle-btn');
-    const aiWidget = document.getElementById('ai-widget');
-    const aiCloseBtn = document.getElementById('ai-close-btn');
-    const aiMinimizeBtn = document.getElementById('ai-minimize-btn');
-    const aiWidgetQuestion = document.getElementById('ai-widget-question-output');
-    const aiWidgetAnswer = document.getElementById('ai-widget-answer-output');
-
-    function openAiWidget() {
-      if (aiWidget) {
-        aiWidget.classList.add('open');
-        aiWidget.setAttribute('aria-hidden','false');
-      }
-    }
-    function closeAiWidget() {
-      if (aiWidget) {
-        aiWidget.classList.remove('open');
-        aiWidget.setAttribute('aria-hidden','true');
-      }
-    }
-
-    if (aiToggleBtn) {
-      aiToggleBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (aiWidget && aiWidget.classList.contains('open')) {
-          closeAiWidget();
-        } else {
-          openAiWidget();
-        }
-      });
-    }
-    if (aiCloseBtn) aiCloseBtn.addEventListener('click', closeAiWidget);
-    if (aiMinimizeBtn) aiMinimizeBtn.addEventListener('click', () => {
-      // minimize just hides the widget (same as close for now)
-      closeAiWidget();
-    });
-
-    // Mirror assistant responses into widget when left-side chips are clicked
-    assistantButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const key = button.dataset.assistantQuestion;
-        const selectedReply = assistantReplies[key];
-        if (selectedReply) {
-          if (aiWidgetQuestion) aiWidgetQuestion.textContent = selectedReply.question;
-          if (aiWidgetAnswer) aiWidgetAnswer.textContent = selectedReply.answer;
-          openAiWidget();
-        }
-      });
-    });
-
-    // Create a lightweight input footer for the widget (dynamically to avoid heavy markup edits)
-    (function attachAiFooter(){
-      if (!aiWidget) return;
-      const footer = document.createElement('div');
-      footer.className = 'ai-widget-footer';
-      footer.innerHTML = `<input id="ai-input" type="text" placeholder="Ask about my work..." style="flex:1; border-radius:20px; padding:8px 12px; border:1px solid rgba(255,255,255,0.06); background:transparent; color: #eee;"><button id="ai-send-btn" class="btn-secondary" style="padding:8px 12px; border-radius:20px; background: linear-gradient(90deg,#6b46c1,#3a8cff); color:#fff; border:none;">Send</button>`;
-      aiWidget.appendChild(footer);
-
-      const aiInput = document.getElementById('ai-input');
-      const aiSendBtn = document.getElementById('ai-send-btn');
-      const messagesContainer = aiWidget.querySelector('.assistant-chat-window');
-
-      function appendMessage(who, text){
-        const wrapper = document.createElement('div');
-        wrapper.className = who === 'user' ? 'assistant-message assistant-message-user' : 'assistant-message assistant-message-bot';
-        const avatar = document.createElement('span');
-        avatar.className = 'assistant-avatar';
-        avatar.innerHTML = who === 'user' ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
-        const bubble = document.createElement('div');
-        bubble.className = 'assistant-bubble';
-        bubble.textContent = text;
-        wrapper.appendChild(avatar);
-        wrapper.appendChild(bubble);
-        if (messagesContainer) messagesContainer.appendChild(wrapper);
-        if (messagesContainer) messagesContainer.scrollTop = messagesContainer.scrollHeight;
-      }
-
-      // Lightweight client-side QA model loader (transformers.js) - loads a small distilled QA model in-browser
-      let qaPipeline = null;
-      let modelLoading = false;
-      let modelReady = false;
-
-      async function loadClientModel(){
-        if (modelReady || modelLoading) return;
-        modelLoading = true;
-        appendMessage('bot', 'Loading a small on-device QA model (may take a few seconds)...');
-
-        // Dynamically load the Transformers.js runtime (uses WASM / WebGPU where available)
-        try {
-          if (!window.transformers) {
-            await new Promise((resolve, reject) => {
-              const s = document.createElement('script');
-              s.src = 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.5.0/dist/transformers.min.js';
-              s.onload = () => resolve();
-              s.onerror = () => reject(new Error('Transformers runtime failed to load'));
-              document.head.appendChild(s);
-              // Safety timeout
-              setTimeout(() => reject(new Error('Transformers runtime load timeout')), 20000);
-            });
-          }
-
-          // Attempt to initialize a small QA pipeline with a timeout
-          try {
-            const modelId = 'Xenova/distilbert-base-cased-distilled-squad';
-            const p = window.transformers.pipeline('question-answering', modelId);
-            qaPipeline = await Promise.race([
-              p,
-              new Promise((_, rej) => setTimeout(() => rej(new Error('Model load timeout')), 30000))
-            ]);
-
-            modelReady = true;
-            modelLoading = false;
-            appendMessage('bot', 'Model ready — ask your question.');
-            return;
-          } catch (err) {
-            console.warn('Model init failed, falling back to local extraction', err);
-            modelReady = false;
-            modelLoading = false;
-            appendMessage('bot', 'Using local text-extraction for answers (no in-browser model).');
-            return;
-          }
-        } catch (err) {
-          console.warn('Transformers runtime failed to load, using fallback', err);
-          modelReady = false;
-          modelLoading = false;
-          appendMessage('bot', 'Using local text-extraction for answers (no in-browser model).');
-          return;
-        }
-      }
-
-      async function answerQuestion(question){
-        // Build a list of short passages (by section and paragraph) from portfolio to improve retrieval
-        function getPortfolioPassages(){
-          const ids = ['home','about','education','experience','certifications','projects','publications','achievements','contact'];
-          const passages = [];
-          ids.forEach(id => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const title = (el.querySelector('.section-heading-title') ? el.querySelector('.section-heading-title').innerText : id);
-            // split by paragraph-like breaks
-            const raw = el.innerText || '';
-            const parts = raw.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-            parts.forEach(p => passages.push({ id, title, text: p }));
-          });
-          // if none, fallback to main content split into sentences
-          if (passages.length === 0){
-            const main = document.querySelector('.main-content');
-            if (main){
-              const parts = (main.innerText||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
-              parts.forEach((p,i) => passages.push({ id: 'main', title: 'Main', text: p }));
-            }
-          }
-          return passages;
-        }
-
-        function tokenize(s){ return (s||'').toLowerCase().match(/\w+/g) || []; }
-
-        const passages = getPortfolioPassages();
-        const qTerms = tokenize(question);
-
-        // Score passages by overlap with query terms and title matches
-        const scored = passages.map(p => {
-          const pTerms = tokenize(p.text);
-          const termSet = new Set(pTerms);
-          let score = 0;
-          qTerms.forEach(t => { if (termSet.has(t)) score += 1; });
-          // bonus if title contains a query term
-          const titleTerms = tokenize(p.title);
-          for (const t of qTerms){ if (titleTerms.includes(t)) score += 2; }
-          // normalize by passage length to prefer concise matches
-          const norm = Math.sqrt(pTerms.length) || 1;
-          return { p, score: score / norm };
-        }).filter(x => x.score > 0);
-
-        scored.sort((a,b) => b.score - a.score);
-
-        // If model is available, run it on the top passages concatenated for better context
-        if (modelReady && qaPipeline){
-          try {
-            const topContexts = scored.slice(0,4).map(x => `SECTION:${x.p.id.toUpperCase()}\n${x.p.text}`).join('\n\n');
-            const context = (topContexts && topContexts.length > 0) ? topContexts : passages.slice(0,4).map(p=>p.text).join('\n\n');
-            const res = await qaPipeline({ question, context });
-            if (res){
-              const answer = res.answer || (Array.isArray(res) && res[0] && res[0].answer) || null;
-              if (answer) return answer;
-            }
-          } catch (err){
-            console.error('QA pipeline error', err);
-          }
-        }
-
-        // No model or model failed: return the most relevant passage(s) as answer (concise)
-        if (scored.length > 0){
-          const top = scored[0].p.text;
-          // try to return up to two sentences from the passage
-          const sentences = top.split(/(?<=[\.\!\?])\s+/);
-          return sentences.slice(0,2).join(' ');
-        }
-
-        // final fallback: keyword match against assistantReplies
-        const q = question.toLowerCase();
-        for (const key in assistantReplies){
-          const r = assistantReplies[key];
-          if (r.question.toLowerCase().includes(q) || q.includes(key) || q.split(' ').some(w => r.answer.toLowerCase().includes(w))){
-            return r.answer;
-          }
-        }
-
-        return "I couldn't find a direct answer in the portfolio content. Try asking about sections like 'education', 'projects', or 'experience'.";
-      }
-
-      // Kick off model load lazily when user first focuses the input
-      aiInput.addEventListener('focus', () => { loadClientModel(); });
-
-      aiSendBtn.addEventListener('click', async () => {
-        const q = aiInput.value && aiInput.value.trim();
-        if (!q) return;
-        appendMessage('user', q);
-        aiInput.value = '';
-        appendMessage('bot', 'Thinking...');
-        // remove last 'Thinking...' then append real answer
-        const answer = await answerQuestion(q);
-        // remove the last bot 'Thinking...' bubble
-        const bubbles = messagesContainer.querySelectorAll('.assistant-message-bot .assistant-bubble');
-        if (bubbles && bubbles.length) {
-          const lastBubble = bubbles[bubbles.length-1];
-          if (lastBubble.textContent === 'Thinking...') lastBubble.textContent = answer;
-          else appendMessage('bot', answer);
-        } else {
-          appendMessage('bot', answer);
-        }
-      });
-
-      // allow enter key to send
-      aiInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aiSendBtn.click(); } });
-    })();
   </script>
 </body>
 
