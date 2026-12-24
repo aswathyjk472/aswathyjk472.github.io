@@ -43,6 +43,40 @@ body {
   color: var(--text-main);
   overflow-x: hidden;
   line-height: 1.6;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img {
+  -webkit-touch-callout: none;
+}
+
+.pointer-grain {
+  position: fixed;
+  z-index: 1101;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d3a8ff;
+  box-shadow: 0 0 7px rgba(192, 132, 252, 0.8);
+  pointer-events: none;
+  animation: pointer-grain-fall 700ms ease-out forwards;
+}
+
+@keyframes pointer-grain-fall {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--drift-x), var(--drift-y)) scale(0.25);
+  }
 }
 
 /* Custom Scrollbar */
@@ -1544,6 +1578,11 @@ textarea.form-control {
   scroll-margin-top: 105px;
 }
 
+.portfolio-home #projects .section-bg-icon,
+.portfolio-home #experience .section-bg-icon {
+  bottom: calc(-5% + 50px);
+}
+
 .portfolio-home .hero-section {
   width: 100%;
   min-height: calc(100vh - 76px);
@@ -1650,20 +1689,26 @@ textarea.form-control {
 
 .portfolio-home .hero-profile {
   width: 100%;
-  max-width: 400px;
+  max-width: 380px;
   justify-self: end;
-  padding: 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  background: rgba(29, 26, 39, 0.8);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
 }
 
 .portfolio-home .hero-profile-image {
-  height: clamp(290px, 32vw, 410px);
+  width: 100%;
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 6px;
+  border: 3px solid rgba(211, 184, 241, 0.5);
+  border-radius: 50%;
   background: #282332;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-home .hero-profile:hover .hero-profile-image {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 30px 80px rgba(182, 144, 230, 0.2);
+  }
 }
 
 .portfolio-home .hero-profile-image img {
@@ -1672,33 +1717,6 @@ textarea.form-control {
   height: 100%;
   object-fit: cover;
   object-position: center 28%;
-}
-
-.portfolio-home .hero-profile-caption {
-  padding: 20px 10px 12px;
-}
-
-.portfolio-home .hero-profile-caption span {
-  color: var(--accent-1);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.portfolio-home .hero-profile-caption strong {
-  display: block;
-  margin-top: 7px;
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.portfolio-home .hero-profile-caption p {
-  margin-top: 8px;
-  color: var(--text-muted);
-  font-size: 11px;
 }
 
 .portfolio-home .hero-section .scroll-down-indicator {
@@ -1748,16 +1766,6 @@ textarea.form-control {
   color: var(--accent-1);
   font-size: 10px;
   letter-spacing: 0.16em;
-}
-
-.portfolio-home #about .research-interests-card {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.portfolio-home #about .about-bio {
-  grid-column: 1;
-  grid-row: 2;
 }
 
 .portfolio-home .about-text,
@@ -1873,6 +1881,26 @@ textarea.form-control {
     scroll-margin-top: 90px;
   }
 
+  .portfolio-home .page-section:not(.hero-section) {
+    padding-bottom: clamp(195px, 60vw, 320px);
+  }
+
+  .portfolio-home .section-bg-icon {
+    right: 2%;
+    bottom: 8px;
+    font-size: clamp(175px, 55vw, 300px);
+    line-height: 1;
+  }
+
+  .portfolio-home #projects .section-bg-icon,
+  .portfolio-home #experience .section-bg-icon {
+    bottom: 38px;
+  }
+
+  .portfolio-home #experience .section-bg-icon {
+    font-size: clamp(140px, 40vw, 220px);
+  }
+
   .portfolio-home .hero-section {
     min-height: auto;
     margin-bottom: 80px;
@@ -1886,12 +1914,8 @@ textarea.form-control {
   }
 
   .portfolio-home .hero-profile {
-    max-width: 450px;
+    max-width: 380px;
     justify-self: start;
-  }
-
-  .portfolio-home .hero-profile-image {
-    height: 340px;
   }
 
   .portfolio-home .page-section:not(.hero-section) {
@@ -1900,15 +1924,9 @@ textarea.form-control {
 
   .portfolio-home .span-2,
   .portfolio-home .section-heading,
-  .portfolio-home #about .research-interests-card,
-  .portfolio-home #about .about-bio,
   .portfolio-home #projects > .bento-card {
     grid-column: 1;
     grid-row: auto;
-  }
-
-  .portfolio-home #about .about-bio {
-    grid-row: 2;
   }
 
   .portfolio-home .contact-details-grid {
@@ -1928,7 +1946,4 @@ textarea.form-control {
     width: auto;
   }
 
-  .portfolio-home .hero-profile-image {
-    height: 300px;
-  }
 }

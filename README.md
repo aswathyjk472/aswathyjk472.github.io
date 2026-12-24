@@ -7,7 +7,9 @@ A responsive portfolio highlighting AI research, teaching, projects, and publica
 ### 🌟 Key Features
 - **Responsive Layout:** A profile-led introduction and modular sections for research, projects, and experience.
 - **Dark Theme:** A dark violet palette with animated background particles and section accents.
+- **Pointer Trail:** Violet particles follow mouse and pen movement; the trail respects reduced-motion preferences.
 - **Responsive Navigation:** Section links, a mobile menu, and expandable project and experience details.
+- **Copy Deterrents:** Text selection, copying, image dragging, and the context menu are restricted on portfolio content. These measures cannot prevent screenshots or determined copying.
 - **Zero-Dependency Core:** Entirely constructed with pure Semantic HTML, Vanilla CSS, and raw Javascript — yielding instantaneous page load speeds with absolutely no heavy framework bundles.
 
 ### 🛠️ Technology Stack
