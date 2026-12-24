@@ -2,10 +2,10 @@
 
 [![Live Demo](https://img.shields.io/badge/Live-Website-blue?style=for-the-badge)](https://aswathyjk472.github.io/)
 
-A responsive portfolio highlighting AI research, teaching, projects, and publications, built with a custom **Bento-box Grid architecture** and a dark violet theme.
+A responsive portfolio highlighting AI research, teaching, projects, and publications, with a dark violet theme and a research-focused layout.
 
 ### 🌟 Key Features
-- **Bento Grid Architecture:** Clean, modular, widget-style content structuring that breaks away from traditional linear scrolling, distributing skills and projects onto independent tiles.
+- **Responsive Layout:** A profile-led introduction and modular sections for research, projects, and experience.
 - **Dark Theme:** A dark violet palette with animated background particles and section accents.
 - **Responsive Navigation:** Section links, a mobile menu, and expandable project and experience details.
 - **Zero-Dependency Core:** Entirely constructed with pure Semantic HTML, Vanilla CSS, and raw Javascript — yielding instantaneous page load speeds with absolutely no heavy framework bundles.

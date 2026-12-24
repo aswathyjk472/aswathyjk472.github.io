@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body>
-  <canvas id="portfolio-dots-canvas"></canvas>
+<body class="portfolio-home">
+  <canvas id="portfolio-dots-canvas" aria-hidden="true"></canvas>
 
 
   <nav class="top-nav">
@@ -53,8 +53,13 @@
             and real-world applications together.
           </p>
 
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">Explore my work</a>
+            <a href="assets/resume.pdf" download class="btn-secondary">Resume <i class="fas fa-download"
+                style="font-size: 12px; margin-left: 5px;"></i></a>
+          </div>
           <div class="hero-find-me">
-            <span class="find-me-label">Find Me on</span>
+            <span class="find-me-label">Find me on</span>
             <div class="find-me-socials">
               <a href="https://github.com/aswathyjk472" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i
                   class="fab fa-github"></i></a>
@@ -64,11 +69,15 @@
                 rel="noopener noreferrer" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
             </div>
           </div>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn-primary">Explore my work</a>
-            <a href="assets/resume.pdf" download class="btn-secondary">Resume <i class="fas fa-download"
-                style="font-size: 12px; margin-left: 5px;"></i></a>
+        </div>
+        <div class="hero-profile">
+          <div class="hero-profile-image">
+            <img src="profilephoto.jpeg" alt="Aswathy Jayakrishnan">
+          </div>
+          <div class="hero-profile-caption">
+            <span>Research focus</span>
+            <strong>Intelligent systems for real-world impact.</strong>
+            <p>Computer vision / Medical AI / NLP</p>
           </div>
         </div>
         <div class="scroll-down-indicator">
@@ -84,19 +93,6 @@
           <span class="section-heading-index">01</span>
           <h2 class="section-heading-title grad-word">About Me</h2>
         </div>
-        <div class="about-photo-showcase span-2">
-          <div class="about-photo-flip">
-            <div class="about-photo-flip-inner">
-              <div class="about-photo-face about-photo-front">
-                <img src="profilephoto.jpeg" alt="Aswathy Jayakrishnan">
-              </div>
-              <div class="about-photo-face about-photo-back">
-                <img src="profilephoto.jpeg" alt="Aswathy Jayakrishnan">
-              </div>
-            </div>
-          </div>
-        </div>
-
         <!-- Research interests -->
         <div class="bento-card research-interests-card span-2">
           <div class="title-sm"><i class="fas fa-microscope"></i> Research Interests</div>
@@ -116,7 +112,8 @@
         </div>
 
         <!-- ABOUT ME -->
-        <div class="bento-card span-2">
+        <div class="bento-card about-bio span-2">
+            <div class="title-sm"><i class="fas fa-user"></i> A little about me</div>
             <div class="about-text" style="display: flex; flex-direction: column; gap: 14px;">
               <p>I am <strong>Aswathy Jayakrishnan</strong>, an Assistant Professor and AI Research Engineer
                 specializing in Artificial Intelligence, Machine Learning, Computer Vision, Medical AI, and Natural
@@ -131,6 +128,11 @@
                 about advancing AI through research, innovation, teaching, and academic collaboration.</p>
           </div>
         </div>
+
+        <footer class="portfolio-footer">
+          <span>Aswathy Jayakrishnan</span>
+          <a href="#home">Back to top &uarr;</a>
+        </footer>
 
         <div class="section-bg-icon"><i class="fas fa-fingerprint"></i></div>
       </section>
